@@ -1,9 +1,16 @@
 
+# macOS runners are scarce, so only a change to what the tests build runs them.
 on:
   push:
     branches:
       - master
+    paths: &paths
+      - '**.go'
+      - go.mod
+      - go.sum
+      - .github/workflows/test.yaml
   pull_request:
+    paths: *paths
 name: tests
 jobs:
   test:
